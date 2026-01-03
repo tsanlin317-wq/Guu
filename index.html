@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ညီမလေးရဲ့ မနက်ခင်းတာဝန်များ</title>
+    <style>
+        :root { --bg: #fdf2f7; --pink-main: #ff85c0; --pink-dark: #eb2f96; }
+        body { font-family: sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .container { background: white; width: 100%; max-width: 400px; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(235,47,150,0.1); border: 2px solid #ffd6e7; }
+        h2 { color: var(--pink-dark); text-align: center; margin-bottom: 5px; font-size: 22px; }
+        p.subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 25px; }
+        
+        .task-list { list-style: none; padding: 0; }
+        .task-item { 
+            background: #fffcfd; 
+            margin-bottom: 12px; 
+            padding: 15px; 
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            border: 1px solid #fff0f6;
+            transition: 0.3s;
+        }
+        .task-item.done { background: #f0fff4; border-color: #c6f6d5; opacity: 0.7; }
+        
+        input[type="checkbox"] { 
+            width: 22px; height: 22px; cursor: pointer; accent-color: var(--pink-main); 
+            margin-right: 15px;
+        }
+        .task-text { font-size: 16px; color: #444; font-weight: 500; }
+        .task-item.done .task-text { text-decoration: line-through; color: #888; }
+        
+        #message { 
+            display: none; text-align: center; margin-top: 20px; 
+            padding: 15px; background: #fff0f6; border-radius: 10px;
+            color: var(--pink-dark); font-weight: bold; animation: pop 0.5s;
+        }
+        @keyframes pop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌸 ညီမလေးရဲ့ မနက်ခင်း 🌸</h2>
+    <p class="subtitle">မနက် (၆:၀၀) နာရီ အိပ်ရာထပြီးတာနဲ့ လုပ်ရမယ့်အလုပ်များ</p >
+    
+    <div class="task-list">
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">🛏️ အိပ်ရာသိမ်းခြင်း</span></div>
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">✨ မျက်နှာသစ်၊ သွားတိုက်</span></div>
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">🧹 တံမြတ်စည်းလှည်းခြင်း</span></div>
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">💧 ရေခပ်ခြင်း</span></div>
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">🌸 ဘုရားပန်းအိုးလဲခြင်း</span></div>
+        <div class="task-item"><input type="checkbox" onchange="check(this)"><span class="task-text">🍚 ထမင်းအိုးတည်ခြင်း</span></div>
+    </div>
+
+    <div id="message">🎉 တော်လိုက်တာ ညီမလေးရယ်! <br> အလုပ်တွေအားလုံး ပြီးသွားပါပြီ။ 🌸</div>
+    
+    <button onclick="reset()" style="width:100%; margin-top:25px; padding:10px; border:none; background:none; color:#bbb; cursor:pointer; font-size:12px;">Reset (နောက်နေ့အတွက် ပြန်စမည်)</button>
+</div>
+
+<script>
+    function check(el) {
+        if(el.checked) {
+            el.parentElement.classList.add('done');
+        } else {
+            el.parentElement.classList.remove('done');
+        }
+        
+        const total = document.querySelectorAll('input[type="checkbox"]').length;
+        const checked = document.querySelectorAll('input:checked').length;
+        const msg = document.getElementById('message');
+        
+        if(total === checked) {
+            msg.style.display = 'block';
+        } else {
+            msg.style.display = 'none';
+        }
+    }
+
+    function reset() {
+        if(confirm("အကုန်ပြန်ဖြုတ်မှာ သေချာလား?")) {
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
